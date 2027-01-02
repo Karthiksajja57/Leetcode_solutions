@@ -1,19 +1,23 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        vector<int> nums;
-        for(int i = 0; i < s.size(); i++){
-            if(isdigit(s[i])){
-            nums.push_back(s[i] - '0');
+        int first = -1;
+        int second = -1;
+
+        for (char ch : s) {
+            if (isdigit(ch)) {
+                int num = ch - '0';
+
+                if (num > first) {
+                    second = first;
+                    first = num;
+                }
+                else if (num < first && num > second) {
+                    second = num;
+                }
             }
         }
-        sort(nums.begin(), nums.end());  
-        nums.erase(unique(nums.begin(), nums.end()), nums.end());
-        if(nums.size() > 1){
-            return nums[nums.size() - 2];
-        }
-        else{
-            return -1;
-        }   
+
+        return second;
     }
 };
